@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  # Main security pipeline
+  pipeline:
+    build: .
+    container_name: ai-security-pipeline
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OLLAMA_HOST=http://ollama:11434
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./reports:/app/reports
+      - ./code_to_scan:/app/code_to_scan:ro
+    depends_on:
+      - ollama
+    entrypoint: ["ai-security-pipeline"]
+    command: ["analyze", "/app/code_to_scan", "--output", "/app/reports", "--format", "both"]
+
+  # Local LLM via Ollama (optional — comment out if using Anthropic API)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-llm
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  ollama_data:

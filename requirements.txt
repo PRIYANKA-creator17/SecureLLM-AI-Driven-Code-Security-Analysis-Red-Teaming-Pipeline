@@ -1,0 +1,32 @@
+# =============================================================================
+# AI-Powered Security Pipeline - Production Dependencies
+# =============================================================================
+
+# --- LLM Providers ---
+anthropic>=0.39.0
+requests>=2.31.0
+
+# --- Static Analysis Tools ---
+bandit>=1.7.0
+radon>=6.0.0
+pylint>=3.0.0
+
+# --- Code Quality & Metrics ---
+textstat>=0.7.0
+
+# --- Toxicity Detection ---
+detoxify>=0.5.0
+
+# --- Graph Analysis ---
+networkx>=3.0
+
+# --- Configuration ---
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# --- Reporting ---
+jinja2>=3.1.0
+
+# --- CLI ---
+rich>=13.0.0
+click>=8.1.0

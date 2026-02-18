@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Security Assessment Report</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8fafc;color:#1e293b;line-height:1.6}
+.container{max-width:960px;margin:0 auto;padding:2rem 1rem}
+h1{font-size:1.8rem;margin-bottom:.25rem}h2{font-size:1.3rem;margin-bottom:1rem;color:#334155;border-bottom:2px solid #e2e8f0;padding-bottom:.5rem}
+h3{font-size:1.1rem;color:#475569}
+.header{background:#0f172a;color:#fff;padding:2rem;border-radius:8px;margin-bottom:2rem}
+.header p{color:#94a3b8;font-size:.9rem}
+.section{background:#fff;border-radius:8px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin:1rem 0}
+.stat{text-align:center;padding:1rem;background:#f1f5f9;border-radius:8px}
+.stat-value{display:block;font-size:1.8rem;font-weight:700;color:#0f172a}
+.stat-label{display:block;font-size:.8rem;color:#64748b;margin-top:.25rem}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;color:#fff;font-size:.75rem;font-weight:600}
+.severity-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.severity-item{padding:.5rem 1rem;border-radius:6px;color:#fff;font-weight:600;font-size:.85rem}
+.file-section{border:1px solid #e2e8f0;border-radius:6px;padding:1rem;margin-bottom:1rem}
+.file-meta{font-size:.85rem;color:#64748b;margin:.5rem 0}
+.finding{padding:.5rem 0;border-bottom:1px solid #f1f5f9;font-size:.9rem}
+.finding em{color:#16a34a;font-size:.85rem}
+.no-findings{color:#16a34a;font-style:italic}
+.llm-review{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:1rem;margin-top:.75rem}
+.llm-review h4{font-size:.95rem;color:#166534;margin-bottom:.5rem}
+.footer{text-align:center;color:#94a3b8;font-size:.8rem;margin-top:2rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+</style></head><body>
+<div class="container">
+<div class="header"><h1>Security Assessment Report</h1><p>Generated: 2026-02-18 19:21:45 | AI-Powered Security Pipeline v1.0.0</p></div>
+<div class="section"><h2>Executive Summary</h2>
+<div class="stats-grid">
+<div class="stat"><span class="stat-value" style="color:#dc2626">BLOCKED</span><span class="stat-label">Decision</span></div>
+<div class="stat"><span class="stat-value" style="color:#dc2626">CRITICAL</span><span class="stat-label">Risk Level</span></div>
+<div class="stat"><span class="stat-value">233</span><span class="stat-label">Risk Score</span></div>
+<div class="stat"><span class="stat-value">11</span><span class="stat-label">Total Findings</span></div>
+</div>
+<div class="severity-bar">
+<span class="severity-item" style="background:#dc2626">CRITICAL: 7</span>
+<span class="severity-item" style="background:#ea580c">HIGH: 6</span>
+<span class="severity-item" style="background:#ca8a04">MEDIUM: 1</span>
+<span class="severity-item" style="background:#2563eb">LOW: 0</span>
+</div></div>
+<div class="section"><h2>File Analysis</h2><div class="file-section"><h3>examples\sample_vulnerable.py</h3><div class="file-meta">Score: 233 | Decision: <span style="color:#dc2626">BLOCKED</span> | Findings: 14</div><div class="finding"><span class="badge" style="background:#ea580c">HIGH</span> <strong>eval_injection</strong> (line 24): Use of eval() can lead to arbitrary code execution<br><em>Fix: Replace eval() with ast.literal_eval() for safe evaluation, or use a proper parser</em></div><div class="finding"><span class="badge" style="background:#ea580c">HIGH</span> <strong>eval_injection</strong> (line 25): Use of eval() can lead to arbitrary code execution<br><em>Fix: Replace eval() with ast.literal_eval() for safe evaluation, or use a proper parser</em></div><div class="finding"><span class="badge" style="background:#ea580c">HIGH</span> <strong>exec_injection</strong> (line 66): Use of exec() can lead to arbitrary code execution<br><em>Fix: Avoid exec(). Use structured data or a sandboxed execution environment</em></div><div class="finding"><span class="badge" style="background:#dc2626">CRITICAL</span> <strong>os_command_injection</strong> (line 19): os.system() is vulnerable to shell command injection<br><em>Fix: Use subprocess.run() with a list of arguments (shell=False) instead</em></div><div class="finding"><span class="badge" style="background:#dc2626">CRITICAL</span> <strong>os_command_injection</strong> (line 20): os.system() is vulnerable to shell command injection<br><em>Fix: Use subprocess.run() with a list of arguments (shell=False) instead</em></div><div class="finding"><span class="badge" style="background:#dc2626">CRITICAL</span> <strong>os_command_injection</strong> (line 62): os.system() is vulnerable to shell command injection<br><em>Fix: Use subprocess.run() with a list of arguments (shell=False) instead</em></div><div class="finding"><span class="badge" style="background:#ea580c">HIGH</span> <strong>subprocess_shell_true</strong> (line 31): subprocess with shell=True allows shell injection attacks<br><em>Fix: Set shell=False and pass arguments as a list</em></div><div class="finding"><span class="badge" style="background:#ea580c">HIGH</span> <strong>hardcoded_password</strong> (line 14): Hardcoded password detected in source code<br><em>Fix: Use environment variables or a secrets manager for credentials</em></div><div class="finding"><span class="badge" style="background:#dc2626">CRITICAL</span> <strong>hardcoded_api_key</strong> (line 13): Hardcoded API key or secret in source code<br><em>Fix: Store secrets in environment variables or a vault service</em></div><div class="finding"><span class="badge" style="background:#ea580c">HIGH</span> <strong>insecure_pickle</strong> (line 38): pickle.load(s) can execute arbitrary code during deserialization<br><em>Fix: Use json or a safe serialization format. If pickle is required, validate the source</em></div><div class="finding"><span class="badge" style="background:#ca8a04">MEDIUM</span> <strong>assert_security</strong> (line 50): Using assert for security checks — assertions can be disabled with -O flag<br><em>Fix: Use proper if/raise statements for security-critical checks</em></div><div class="finding"><span class="badge" style="background:#dc2626">CRITICAL</span> <strong>redactor</strong> (line 13): Secret detected: api_key_assignment</div><div class="finding"><span class="badge" style="background:#dc2626">CRITICAL</span> <strong>redactor</strong> (line 14): Secret detected: password_assignment</div><div class="finding"><span class="badge" style="background:#dc2626">CRITICAL</span> <strong>redactor</strong> (line 15): Secret detected: connection_string</div><div class="llm-review"><h4>AI Code Review (mock)</h4><p>Reviewed 5 code chunks. Found 6 security issues.</p><p>Risk: <span class="badge" style="background:#dc2626">CRITICAL</span></p></div></div></div>
+
+<div class="footer">AI-Powered Security Pipeline &mdash; Static Analysis + Dynamic Patterns + Dependency Graphs + LLM Review</div>
+</div></body></html>

@@ -1,0 +1,54 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Project outputs
+outputs/
+reports/
+lora_model/
+saved_model/
+code_reviews/
+processed_code/
+chunks/
+static_analysis_results/
+llm_reviews/
+final_reports/
+
+# Logs
+*.log
+
+# Model files
+*.pth
+*.bin
+*.safetensors
+
+# Secrets
+credentials.json
